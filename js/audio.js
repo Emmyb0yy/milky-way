@@ -24,6 +24,14 @@ export function loop(name, sr) {
   const k = { bed: 2.3, hole: 2.1, glass: 3.4, night: 5.2 }[name]; for (const O of [L, R]) for (let i = 0; i < n; i++) O[i] *= k;
   return [L, R];
 }
+/** Two small sounds for the page itself: a soft tap for a press, two quiet notes for arriving. */
+export function blip(kind, sr) {
+  const T = kind === 'tap' ? 0.09 : 1.7, o = new Float32Array(Math.round(T * sr));
+  for (let i = 0; i < o.length; i++) { const t = i / sr, end = 1 - smooth(T * 0.8, T, t); o[i] = end * (kind === 'tap' ? 0.055 * smooth(0, 0.003, t) * (Math.exp(-t / 0.014) * Math.sin(TAU * 640 * t) + 0.5 * Math.exp(-t / 0.006) * Math.sin(TAU * 1500 * t)) : 0.022 * (smooth(0, 0.03, t) * Math.exp(-t / 0.42) * Math.sin(TAU * 440 * t) + 0.8 * smooth(0.13, 0.17, t) * Math.exp(-Math.max(0, t - 0.13) / 0.5) * Math.sin(TAU * 659.3 * t))); }
+  return o;
+}
+/** How loud each layer is while someone explores. h: distance to the black hole in its own radii, d: from home in light-years. */
+export const roamLevels = (h, d, sky) => ({ bed: 0.85 * (1 - 0.94 * sky), hole: 0.62 * (1 - smooth(60, 4000, h)), glass: 0.75 * smooth(6e4, 3e5, d) + 0.3 * (1 - sky) * smooth(5, 500, d), night: 1.25 * sky });
 /** How loud each layer is during the film. */
 export function filmLevels(T) {
   const up = smooth(0, 1.8, T), out = 1 - smooth(E.end - 2.2, E.end - 0.1, T), ground = smooth(50.6, 52.6, T) * (1 - smooth(60.4, 62.4, T)), hush = smooth(47.5, 50.2, T) * (1 - smooth(61.5, 65, T));

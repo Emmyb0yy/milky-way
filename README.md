@@ -54,7 +54,7 @@ Then open the address it prints. Any static server works. There is nothing to in
 
 - `js/places.js` where everything is · `js/galaxy.js` the ray-marched galaxies · `js/stars.js` stars and far galaxies · `js/solar.js` planets and Earth · `js/hole.js` the black hole and the ground · `js/world.js` puts the sky together · `js/maths.js` the trip between two places
 - `js/story.js` the film · `js/overlay.js` the words · `js/audio.js` the sound · `js/app.js` the page
-- `tools/render-video.mjs` records the film frame by frame with headless-gl, `tools/sound.mjs` writes its sound, `tools/dev/make-data.py` packs the catalogues
+- `tools/render-video.mjs` records the film frame by frame with headless-gl, `tools/sound.mjs` writes its sound, `tools/demo/` records the page in use, with a pointer or fingers working the real `js/app.js`, `tools/dev/make-data.py` packs the catalogues
 
 ## Credits
 
