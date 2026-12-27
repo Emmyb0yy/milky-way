@@ -1,0 +1,3 @@
+// How long one full-size moment takes at chosen seconds: LP_NUM_THREADS=1 xvfb-run -a node tools/dev/time.mjs 1.5,18,55
+import { createCanvas } from '@napi-rs/canvas'; import { makeRenderer } from '../gl-node.mjs'; import { createWorld } from '../../js/world.js'; import { viewAt } from '../../js/story.js';
+const [W, H] = [1920, 1080], { renderer, gl } = makeRenderer(W, H), w = createWorld(renderer, { make: createCanvas }); for (const t of process.argv[2].split(',').map(Number)) { for (let k = 0; k < 2; k++) { const a = Date.now(); w.render(viewAt(t, W / H), W, H, { seed: k, time: t, vol: 0.55 }); gl.finish(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); if (k) console.log(t, Date.now() - a, 'ms'); } } process.exit(0);

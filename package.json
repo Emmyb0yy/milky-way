@@ -1,0 +1,15 @@
+{
+  "name": "milky-way",
+  "private": true,
+  "type": "module",
+  "description": "An explorable Milky Way, from the ground at night to thousands of galaxies, built from code. The packages below are only for the checks and the video capture; the page itself needs no install.",
+  "scripts": {
+    "check": "node test/story-check.mjs",
+    "video": "xvfb-run -a -s '-screen 0 1280x1024x24' node --expose-gc tools/render-video.mjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "gl": "^10.0.0-rc.3",
+    "three": "^0.188.0"
+  }
+}

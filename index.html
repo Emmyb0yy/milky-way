@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Explore the Milky Way</title>
+<meta name="description" content="Fly around the Milky Way, find Earth in it, then pull back until the galaxy is one of thousands. Built in code, with no 3D models, images or audio files.">
+<link rel="stylesheet" href="css/sky.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+</head>
+<body>
+<main id="stage">
+  <canvas id="gl" tabindex="0" aria-label="3D view of the Milky Way. Drag or use the arrow keys to turn, scroll, pinch or use plus and minus to zoom, and tap a name to go there."></canvas>
+  <canvas id="ink" aria-hidden="true"></canvas>
+  <header id="top">
+    <div id="here"><h1 id="name">The Milky Way</h1><p id="line" aria-live="polite">About 100,000 light-years across, with at least 100 billion stars. One of them is the Sun.</p></div>
+    <div id="tools">
+      <button id="names" type="button" aria-pressed="true">Names</button>
+      <button id="sound" type="button" aria-pressed="false">Sound off</button>
+      <button id="about" type="button" aria-expanded="false" aria-controls="facts">Facts</button>
+    </div>
+  </header>
+  <p id="hint">Drag to turn. Pinch or scroll to zoom. Tap a name to go there.</p>
+  <footer id="bar">
+    <div id="row">
+      <button id="home" type="button">Find Earth</button>
+      <button id="tour" type="button" aria-pressed="false">Take the tour</button>
+      <button id="fly" type="button" aria-pressed="false">Fly</button>
+      <p id="wide"><span id="wideLabel">Across this view</span> <b id="wideText"></b></p>
+    </div>
+    <div id="track" hidden>
+      <button id="play" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+      <input id="seek" type="range" min="0" max="90" step="0.01" value="0" aria-label="Move through the tour">
+    </div>
+    <nav id="places" aria-label="Places, from the smallest view to the widest"></nav>
+  </footer>
+  <section id="facts" hidden>
+    <button id="closeFacts" type="button">Close</button>
+    <h2>What is known, and what is modelled</h2>
+    <p><b>Nobody has photographed our galaxy from outside.</b> We’re inside it. Its shape here comes from measurements: a bar in the middle, four main arms, and the Sun next to a shorter one. The arms near us follow measured positions. On the far side they are carried on in the same pattern, so treat that half as a good guess.</p>
+    <p><b>Where Earth is.</b> The Sun sits about 26,600 light-years from the middle and takes about 230 million years to go around once.</p>
+    <p><b>Real stars.</b> <span id="nStars">7,033</span> stars stand where they were measured: nearly every star bright enough to see without a telescope, and the nearest faint ones. The constellations in the night sky are the real ones.</p>
+    <p><b>Real galaxies.</b> In the widest view, each of the <span id="nGal">9,645</span> dots is a galaxy from the New General and Index Catalogues. Its distance is worked out from how fast it moves away from us, so it is approximate. We sit in the middle because we measured outward from here, not because the universe has a middle. The two empty wedges are where our own galaxy’s dust blocks the view.</p>
+    <p><b>The black hole.</b> The way light bends around it is calculated. The glowing gas, its color and its tilt are modelled, and it is drawn far brighter than it is.</p>
+    <p><b>The Solar System.</b> The planets stand where they were on July 1, 2026. Around then, the night side of Earth faces the middle of the galaxy, which is why the band is so bright.</p>
+    <p><b>Also modelled.</b> The other galaxies’ fine detail, the dust, the pink gas clouds, the clouds and lights on Earth, the hills at night, and all stars other than the measured ones. Brightness is adjusted at each stop so your eye can follow. The trips are far faster than light, which nothing real can be.</p>
+    <p><b>Sound.</b> Space is silent. The quiet hum is only there for company. The crickets belong to the night on Earth.</p>
+    <p>Star positions: HYG Database. Galaxies: OpenNGC. Both are shared under CC BY-SA 4.0. Coastlines: Natural Earth. All sources are in the README.</p>
+  </section>
+  <div id="note"><p id="noteText">Mapping the galaxy…</p></div>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

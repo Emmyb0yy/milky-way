@@ -1,0 +1,4 @@
+// Levels of every sound layer over the film, in dB, four seconds a column.
+import { synth, LAYERS } from '../../js/audio.js'; import { E } from '../../js/story.js';
+const sr = 16000, W = 4, row = (name, s) => { const o = []; for (let t = 0; t < E.end - W; t += W) { let e = 0; const a = Math.floor(t * sr), b = Math.floor((t + W) * sr); for (let i = a; i < b; i++) e += s.L[i] ** 2 + s.R[i] ** 2; o.push(String(Math.max(-99, Math.round(10 * Math.log10(e / (b - a) / 2 + 1e-12)))).padStart(4)); } console.log(name.padEnd(6), o.join('')); };
+console.log('sec   ', Array.from({ length: 22 }, (_, i) => String(i * W).padStart(4)).join('')); for (const k of LAYERS) row(k, synth(sr, k)); const all = synth(sr); row('all', all); let pk = 0, bad = 0; for (const c of [all.L, all.R]) for (const x of c) { if (!Number.isFinite(x)) bad++; pk = Math.max(pk, Math.abs(x)); } console.log('peak', pk.toFixed(3), 'bad', bad); process.exit(bad || pk > 0.98 ? 1 : 0);
