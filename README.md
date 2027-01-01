@@ -6,6 +6,8 @@ Everything is made in code: the spiral, the dust, the black hole, the planets an
 
 **Live:** https://emmyb0yy.github.io/milky-way/
 
+**Demo videos:** [landscape](https://emmyb0yy.github.io/milky-way/media/milky-way-x-demo-1920x1080.mp4) (83 s) and [portrait](https://emmyb0yy.github.io/milky-way/media/milky-way-ig-demo-1080x1920.mp4) (74 s), with someone clicking and tapping through the page.
+
 The prompt is in [PROMPT.md](PROMPT.md).
 
 ## Run it

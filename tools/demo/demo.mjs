@@ -13,7 +13,7 @@ const src = fs.readFileSync(path.join(js, 'app.js'), 'utf8').replace('world.rend
 const rest = (ms) => new Promise((r) => setTimeout(r, ms)); try { await import(pathToFileURL(copy)); } finally { fs.unlinkSync(copy); } await rest(5); page.tick(1000 / 60); await rest(80); page.tick(1000 / 60); await rest(20); const { st, fl } = globalThis.__app;
 
 // ---------- what the person does ----------
-const place = (id) => els.places.children.find((b) => b.dataset.id === id), name = (t) => () => { const q = globalThis.__app.hits.find((x) => x.name === t); return q ? [q.x + Math.min(34, (q.w || 40) * 0.45), q.y + 2] : [W / 2, H / 2]; };
+const place = (id) => els.places.children.find((b) => b.dataset.id === id), name = (t) => () => { const q = globalThis.__app.hits.find((x) => x.name === t); if (!q) throw new Error('no name on screen: ' + t); return [q.x + Math.min(34, (q.w || 40) * 0.45), q.y + 2]; };
 const log = []; let T = 0; const say = (t) => log.push([T, t]);
 function* arrive() { while (st.mode === 'trip') yield; } function* near(left) { while (st.mode === 'trip' && st.trip.secs * (1 - st.trip.t) > left) yield; }
 // steers right past Andromeda, then toward the green ring as soon as it shows
@@ -40,7 +40,7 @@ function* fingers() {
   say('find earth'); yield* click(els.home); yield* arrive(); yield* wait(0.5); say('at earth'); yield* drag([W * 0.76, H * 0.45], (k) => [-150 * k, -14 * k], 1.7, 0.6);
   say('night sky'); yield* click(place('sky')); yield* arrive(); yield* wait(0.9); say('look up'); yield* drag([W * 0.36, H * 0.32], (k) => [90 * k, 150 * k], 2.0, 0.8);
   say('solar system'); yield* click(place('solar')); yield* arrive(); yield* wait(0.8);
-  say('saturn'); yield* click(name('Saturn')); yield* arrive(); yield* wait(0.4); say('at saturn'); yield* drag([W * 0.78, H * 0.40], (k) => [-190 * k, 80 * k], 1.8, 0.5);
+  say('closer'); yield* pinch(W * 0.5, H * 0.44, 90, 126, 0.8); yield* wait(0.7); say('saturn'); yield* click(name('Saturn')); yield* arrive(); yield* wait(0.4); say('at saturn'); yield* drag([W * 0.78, H * 0.40], (k) => [-190 * k, 80 * k], 1.8, 0.5);
   say('andromeda'); yield* reach(place('m31')); yield* click(place('m31')); yield* arrive(); yield* wait(0.6);
   say('fly'); yield* click(els.fly); yield* wait(0.7); yield* flyTouch(3.9, homing([72, -50], (q) => [(q[0] - W * 0.44) * 0.45, (q[1] - H * 0.5) * 0.34], 0.12)); yield* wait(0.5);
   say('every galaxy'); yield* reach(place('all')); yield* click(place('all')); yield* arrive(); yield* wait(0.4); say('at all'); yield* drag([W * 0.78, H * 0.42], (k) => [-230 * k, 36 * k], 2.2, 1.6);
